@@ -88,8 +88,9 @@ export default function ResultsView({
   onToggleTask,
   onEditInput,
   onOpenWarRoom,
+  initialTab = 'schedule',
 }) {
-  const [activeTab, setActiveTab] = useState('schedule');
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [whatIfBudget, setWhatIfBudget] = useState(result.input.budgetINR);
   const [copiedSummary, setCopiedSummary] = useState(false);
 

@@ -245,17 +245,18 @@ export async function runTriAgentOrchestration(eventInput, callbacks = {}, optio
 
       if (devilRes?.ok && devilRes.data) {
         aiVerdict = devilRes.data.verdict || '';
-        aiIssues = (devilRes.data.issues || []).map((iss, idx) => ({
-          id: `ai-r${round}-${idx}`,
-          source: 'devil-ai',
-          severity: ['critical', 'warning', 'info'].includes(iss.severity)
-            ? iss.severity
-            : 'warning',
-          area: iss.area || 'operations',
-          title: iss.title || 'Operational risk noted',
-          detail: iss.detail || '',
-          fixHint: iss.fixHint || '',
-        }));
+        aiIssues = (devilRes.data.issues || []).map((iss, idx) => {
+          const sev = String(iss.severity || '').toLowerCase();
+          return {
+            id: `ai-r${round}-${idx}`,
+            source: 'devil-ai',
+            severity: ['critical', 'warning', 'info'].includes(sev) ? sev : 'warning',
+            area: iss.area || 'operations',
+            title: iss.title || 'Operational risk noted',
+            detail: iss.detail || '',
+            fixHint: iss.fixHint || '',
+          };
+        });
       } else {
         markDemo(devilRes?.message || devilRes?.reason || 'Demo mode');
         const fbDevil = buildFallbackDevilReview(currentPlan, eventInput);
