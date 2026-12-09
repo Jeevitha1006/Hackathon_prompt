@@ -97,5 +97,7 @@ DEFINITION OF DONE
 - **M6 — Responsive & Accessibility Pass**: Verified `aria-live` announcements, `role="tablist"`/`aria-selected`, keyboard focus rings, and 360px/768px/1440px responsive grids.
 - **M7/M8 — Documentation & Final Checks**: Completed `README.md` with architecture diagram, key prompts, decisions, and limitations; verified tests, repo size, single `main` branch, and clean working tree with zero secrets.
 - **Audit Pass — Vercel Rewrite, Severity Normalization & SSR Tab Verification**: Excluded `/assets/*` and static file extensions from the SPA rewrite in `vercel.json`, normalized AI issue severity casing in `src/lib/orchestrator.js`, added `initialTab` + dynamic What-If slider steps + Copy Summary in `src/components/ResultsView.jsx`, and verified all 4 Results tabs and Demo mode end-to-end via `tests/render.test.js` (19/19 tests passing).
+- **Live Link Finalization**: Updated `README.md` with the deployed Vercel URL (`https://hackathon-prompt.vercel.app/`) and cleaned up known limitations for judges.
+
 
 

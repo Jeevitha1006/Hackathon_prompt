@@ -19,3 +19,6 @@ pnpm-debug.log*
 # Editor / OS
 .DS_Store
 Thumbs.db
+
+.vercel
+.env*

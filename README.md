@@ -2,7 +2,7 @@
 
 > **Problem Statement:** Planning an event means juggling the schedule, budget and tasks, and mistakes are easy to miss. Event Manager AI lets you enter the event type, date, budget (₹ INR) and guest count, and coordinates three specialized AI agents—**Mastermind**, **Workhorse**, and **Devil's Advocate**—to plan, verify, and revise your schedule, budget split, and T-minus checklist.
 
-**Live Link:** `https://event-manager-ai.vercel.app` *(Deploy to Vercel & update with your live URL after setting `GEMINI_API_KEY` in the Vercel Dashboard)*
+**Live Link:** [https://hackathon-prompt.vercel.app/](https://hackathon-prompt.vercel.app/)
 
 ---
 
@@ -115,6 +115,6 @@ npm run build
 - **Zero-error Demo fallback:** When no `GEMINI_API_KEY` is configured or `/api/agent` is unreachable, `/api/agent` returns a structured `{ fallbackRequired: true }` signal so the UI smoothly transitions to rule-based generation with zero red console errors.
 
 ### Known Limitations
-- Because `npm install` and Vercel CLI deployment could not be executed in the offline sandbox environment, `node_modules` installation, `npm run build`, and live Vercel deployment must be run in a network-enabled environment with your Vercel & Gemini credentials.
+- Without `GEMINI_API_KEY` set in Vercel Environment Variables, `/api/agent` signals Demo mode and the client automatically uses deterministic rule-based templates (`src/lib/fallback.js`).
 - Multi-day events are supported via `Day 1 HH:MM` / `Day 2 HH:MM` notation; complex parallel stage tracks are simplified into a single conflict-free main timeline.
 - Schedule time parsing expects 24-hour `HH:MM` or `HH:MM AM/PM` formats.
