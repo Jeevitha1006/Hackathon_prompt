@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "api/agent.js": {
+      "includeFiles": "prompts/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
